@@ -157,6 +157,43 @@
 
                 </a>
 
+                <!-- FOOD STOCK SYSTEM -->
+
+                <a href="school-food-stock-management/index.php"
+                   class="group flex items-center justify-between bg-green-700 hover:bg-green-800 text-white rounded-3xl p-6 mt-6 transition duration-300 shadow-lg hover:scale-[1.02]">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl">
+
+                            🍽️
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-xl font-semibold">
+
+                                Food Stock System
+
+                            </h3>
+
+                            <p class="text-sm text-green-100">
+
+                                Manage food inventory, stock &amp; suppliers
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="text-2xl">
+                        →
+                    </span>
+
+                </a>
+
                 <!-- FOOTER -->
 
                 <div class="mt-10 text-center text-sm text-gray-400">
