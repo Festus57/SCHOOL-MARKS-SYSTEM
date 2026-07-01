@@ -36,7 +36,7 @@ if (isset($_POST['save'])) {
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-green-900">⬇️ Stock In — Receive Food</h1>
-        <a href="view.php" class="view-btn"><i class="fa fa-list mr-1"></i> View Records</a>
+        <a href="view.php" class="action-btn view-btn"><i class="fa fa-list mr-1"></i> View Records</a>
     </div>
     <?php if ($success): ?><div class="bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl mb-4"><?= $success ?></div><?php endif; ?>
     <?php if ($error): ?><div class="bg-red-100 border border-red-300 text-red-800 p-4 rounded-xl mb-4"><?= $error ?></div><?php endif; ?>
@@ -44,7 +44,7 @@ if (isset($_POST['save'])) {
         <form method="POST" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Food Item <span class="text-red-500">*</span></label>
+                    <label class="form-label">Food Item <span class="text-red-500">*</span></label>
                     <select name="food_item_id" required>
                         <option value="">-- Select Food Item --</option>
                         <?php while ($item = mysqli_fetch_assoc($food_items)): ?>
@@ -53,15 +53,15 @@ if (isset($_POST['save'])) {
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity Received <span class="text-red-500">*</span></label>
+                    <label class="form-label">Quantity Received <span class="text-red-500">*</span></label>
                     <input type="number" name="quantity" step="0.01" min="0.01" placeholder="0.00" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Cost (Total)</label>
+                    <label class="form-label">Cost (Total)</label>
                     <input type="number" name="cost" step="0.01" min="0" value="0">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
+                    <label class="form-label">Supplier</label>
                     <select name="supplier_id">
                         <option value="">-- Select Supplier --</option>
                         <?php while ($sup = mysqli_fetch_assoc($suppliers)): ?>
@@ -70,15 +70,15 @@ if (isset($_POST['save'])) {
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Date Received <span class="text-red-500">*</span></label>
+                    <label class="form-label">Date Received <span class="text-red-500">*</span></label>
                     <input type="date" name="date_received" value="<?= date('Y-m-d') ?>" required>
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                <label class="form-label">Notes</label>
                 <textarea name="notes" rows="2" placeholder="Any additional notes..."></textarea>
             </div>
-            <button type="submit" name="save" class="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-xl font-semibold">
+            <button type="submit" name="save" class="w-full btn btn-primary w-full py-3">
                 <i class="fa fa-arrow-circle-down mr-2"></i> Record Stock In
             </button>
         </form>

@@ -1,147 +1,112 @@
-<?php
-$current = basename($_SERVER['PHP_SELF']);
-$dir = basename(dirname($_SERVER['PHP_SELF']));
+<?php $d = basename(dirname($_SERVER['PHP_SELF'])); ?>
 
-function sidebarLink($href, $icon, $label, $dir, $folder) {
-    $active = ($dir === $folder) ? 'active' : '';
-    echo "<li><a href='$href' class='sidebar-link $active'><i class='fa $icon'></i> $label</a></li>";
-}
-?>
+<!-- ═══ FIXED SIDEBAR ═══ -->
+<nav id="food-sb">
 
-<!-- SIDEBAR -->
-<div class="w-64 bg-green-900 text-white p-5 hidden md:flex flex-col min-h-screen">
-
-    <div class="mb-8">
-        <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 bg-green-600 rounded-xl flex items-center justify-center text-xl">🍽️</div>
-            <div>
-                <h1 class="text-sm font-bold leading-tight">School Food Stock</h1>
-                <p class="text-green-300 text-xs">Management System</p>
-            </div>
-        </div>
+  <!-- Logo -->
+  <div style="padding:18px 14px 14px;border-bottom:1px solid rgba(255,255,255,.12);flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🍽️</div>
+      <div>
+        <p style="font-weight:800;color:white;font-size:13px;line-height:1.1;margin:0">Food Stock</p>
+        <p style="color:rgba(255,255,255,.5);font-size:11px;margin:0">Management System</p>
+      </div>
     </div>
+  </div>
 
-    <nav class="flex-1">
-        <ul class="space-y-1">
+  <!-- Nav links -->
+  <div style="flex:1;padding:10px 8px">
+    <p class="sl-sec">Main</p>
+    <a href="../dashboard/index.php" class="sl <?= $d==='dashboard'?'active':'' ?>">
+      <i class="fa fa-tachometer-alt"></i> Dashboard
+    </a>
 
-            <li class="text-green-400 text-xs font-semibold uppercase px-3 py-2">Main</li>
+    <p class="sl-sec" style="margin-top:8px">Inventory</p>
+    <a href="../categories/view.php" class="sl <?= $d==='categories'?'active':'' ?>">
+      <i class="fa fa-tags"></i> Categories
+    </a>
+    <a href="../food_items/view.php" class="sl <?= $d==='food_items'?'active':'' ?>">
+      <i class="fa fa-box-open"></i> Food Items
+    </a>
+    <a href="../suppliers/view.php" class="sl <?= $d==='suppliers'?'active':'' ?>">
+      <i class="fa fa-truck"></i> Suppliers
+    </a>
 
-            <li>
-                <a href="../dashboard/index.php"
-                   class="sidebar-link <?= $dir === 'dashboard' ? 'active' : '' ?>">
-                    <i class="fa fa-tachometer-alt"></i> Dashboard
-                </a>
-            </li>
+    <p class="sl-sec" style="margin-top:8px">Stock Movement</p>
+    <a href="../stock_in/view.php" class="sl <?= $d==='stock_in'?'active':'' ?>">
+      <i class="fa fa-arrow-circle-down"></i> Stock In
+    </a>
+    <a href="../stock_out/view.php" class="sl <?= $d==='stock_out'?'active':'' ?>">
+      <i class="fa fa-arrow-circle-up"></i> Stock Out
+    </a>
+    <a href="../purchases/view.php" class="sl <?= $d==='purchases'?'active':'' ?>">
+      <i class="fa fa-shopping-cart"></i> Purchases
+    </a>
 
-            <li class="text-green-400 text-xs font-semibold uppercase px-3 py-2 mt-3">Inventory</li>
+    <p class="sl-sec" style="margin-top:8px">Analytics</p>
+    <a href="../reports/stock_report.php" class="sl <?= $d==='reports'?'active':'' ?>">
+      <i class="fa fa-chart-bar"></i> Reports
+    </a>
 
-            <li>
-                <a href="../categories/view.php"
-                   class="sidebar-link <?= $dir === 'categories' ? 'active' : '' ?>">
-                    <i class="fa fa-tags"></i> Food Categories
-                </a>
-            </li>
+    <?php if (($_SESSION['food_role'] ?? '') === 'admin'): ?>
+    <p class="sl-sec" style="margin-top:8px">Administration</p>
+    <a href="../users/view.php" class="sl <?= $d==='users'?'active':'' ?>">
+      <i class="fa fa-users-cog"></i> User Management
+    </a>
+    <a href="../auth/register.php" class="sl <?= basename($_SERVER['PHP_SELF'])==='register.php'?'active':'' ?>">
+      <i class="fa fa-user-plus"></i> Register User
+    </a>
+    <a href="../profile.php" class="sl <?= basename($_SERVER['PHP_SELF'])==='profile.php'?'active':'' ?>">
+      <i class="fa fa-user-edit"></i> My Profile
+    </a>
+    <?php endif; ?>
+  </div>
 
-            <li>
-                <a href="../food_items/view.php"
-                   class="sidebar-link <?= $dir === 'food_items' ? 'active' : '' ?>">
-                    <i class="fa fa-box-open"></i> Food Items
-                </a>
-            </li>
-
-            <li>
-                <a href="../suppliers/view.php"
-                   class="sidebar-link <?= $dir === 'suppliers' ? 'active' : '' ?>">
-                    <i class="fa fa-truck"></i> Suppliers
-                </a>
-            </li>
-
-            <li class="text-green-400 text-xs font-semibold uppercase px-3 py-2 mt-3">Stock</li>
-
-            <li>
-                <a href="../stock_in/view.php"
-                   class="sidebar-link <?= $dir === 'stock_in' ? 'active' : '' ?>">
-                    <i class="fa fa-arrow-circle-down"></i> Stock In
-                </a>
-            </li>
-
-            <li>
-                <a href="../stock_out/view.php"
-                   class="sidebar-link <?= $dir === 'stock_out' ? 'active' : '' ?>">
-                    <i class="fa fa-arrow-circle-up"></i> Stock Out
-                </a>
-            </li>
-
-            <li>
-                <a href="../purchases/view.php"
-                   class="sidebar-link <?= $dir === 'purchases' ? 'active' : '' ?>">
-                    <i class="fa fa-shopping-cart"></i> Purchases
-                </a>
-            </li>
-
-            <li class="text-green-400 text-xs font-semibold uppercase px-3 py-2 mt-3">Reports</li>
-
-            <li>
-                <a href="../reports/stock_report.php"
-                   class="sidebar-link <?= $dir === 'reports' ? 'active' : '' ?>">
-                    <i class="fa fa-chart-bar"></i> Reports
-                </a>
-            </li>
-
-            <?php if ($_SESSION['food_role'] === 'admin'): ?>
-            <li class="text-green-400 text-xs font-semibold uppercase px-3 py-2 mt-3">Admin</li>
-            <li>
-                <a href="../users/view.php"
-                   class="sidebar-link <?= $dir === 'users' ? 'active' : '' ?>">
-                    <i class="fa fa-users-cog"></i> Users
-                </a>
-            </li>
-            <?php endif; ?>
-
-        </ul>
-    </nav>
-
-    <div class="mt-auto pt-4 border-t border-green-700">
-        <div class="flex items-center gap-3 mb-3 px-2">
-            <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-sm">
-                <?= strtoupper(substr($_SESSION['food_fullname'], 0, 1)) ?>
-            </div>
-            <div>
-                <p class="text-sm font-semibold"><?= htmlspecialchars($_SESSION['food_fullname']) ?></p>
-                <p class="text-green-400 text-xs capitalize"><?= str_replace('_', ' ', $_SESSION['food_role']) ?></p>
-            </div>
-        </div>
-        <a href="../auth/logout.php"
-           class="sidebar-link hover:bg-red-700/40">
-            <i class="fa fa-sign-out-alt"></i> Logout
-        </a>
+  <!-- User footer -->
+  <div style="padding:12px 8px;border-top:1px solid rgba(255,255,255,.12);flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:4px">
+      <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:white;flex-shrink:0">
+        <?= strtoupper(substr($_SESSION['food_fullname']??'U',0,1)) ?>
+      </div>
+      <div style="min-width:0">
+        <p style="font-weight:600;color:white;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0">
+          <?= htmlspecialchars($_SESSION['food_fullname']??'') ?>
+        </p>
+        <p style="color:rgba(255,255,255,.45);font-size:11px;text-transform:capitalize;margin:0">
+          <?= str_replace('_',' ',$_SESSION['food_role']??'') ?>
+        </p>
+      </div>
     </div>
+    <a href="../auth/logout.php" class="sl" style="color:#fca5a5">
+      <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+  </div>
 
-</div>
-<!-- END SIDEBAR -->
+</nav>
+<!-- ═══ END SIDEBAR ═══ -->
 
-<!-- MAIN CONTENT WRAPPER -->
-<div class="flex-1 flex flex-col">
+<!-- ═══ MAIN CONTENT ═══ -->
+<div id="food-main">
 
-    <!-- NAVBAR -->
-    <div class="bg-white shadow-sm px-6 py-4 flex justify-between items-center sticky top-0 z-10">
-        <div class="flex items-center gap-3">
-            <button class="md:hidden text-gray-600" onclick="document.querySelector('.sidebar').classList.toggle('hidden')">
-                <i class="fa fa-bars text-xl"></i>
-            </button>
-            <h2 class="text-lg font-bold text-green-900">
-                🍽️ School Food Stock Management
-            </h2>
-        </div>
-        <div class="flex items-center gap-4">
-            <span class="text-sm text-gray-500">
-                <?= date('D, d M Y') ?>
-            </span>
-            <div class="w-9 h-9 bg-green-700 text-white rounded-full flex items-center justify-center font-bold">
-                <?= strtoupper(substr($_SESSION['food_fullname'], 0, 1)) ?>
-            </div>
-        </div>
+  <!-- Topbar -->
+  <div id="food-topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <!-- Hamburger — visible on mobile -->
+      <button class="mob-menu"
+              onclick="var sb=document.getElementById('food-sb'); var ov=document.getElementById('food-overlay'); sb.classList.toggle('open'); ov.style.display=sb.classList.contains('open')?'block':'none';"
+              style="background:none;border:none;cursor:pointer;color:#14532d;font-size:18px;display:none;padding:2px">
+        <i class="fa fa-bars"></i>
+      </button>
+      <span style="font-weight:800;color:#14532d;font-size:15px">🍽️ School Food Stock</span>
     </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="color:#64748b;font-size:12px;display:none" id="food-date"><?= date('D, d M Y') ?></span>
+      <a href="../profile.php" title="My Profile"
+         style="width:34px;height:34px;background:#14532d;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-decoration:none;flex-shrink:0">
+        <?= strtoupper(substr($_SESSION['food_fullname']??'U',0,1)) ?>
+      </a>
+    </div>
+  </div>
 
-    <!-- PAGE CONTENT -->
-    <div class="p-6 flex-1">
+  <!-- Page content -->
+  <div class="food-content">

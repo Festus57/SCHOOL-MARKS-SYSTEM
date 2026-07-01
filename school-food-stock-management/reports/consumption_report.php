@@ -70,8 +70,10 @@ while ($cd = mysqli_fetch_assoc($chart_data)) {
         </table>
     </div>
 </div>
+</div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <h3 class="text-lg font-bold text-gray-800 mb-4">Detailed Records — <?= date('F Y', strtotime($start)) ?></h3>
     <table>
         <thead><tr><th>#</th><th>Item</th><th>Qty Used</th><th>Unit</th><th>Department</th><th>Date</th><th>Purpose</th></tr></thead>
@@ -100,6 +102,7 @@ while ($cd = mysqli_fetch_assoc($chart_data)) {
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 <script>

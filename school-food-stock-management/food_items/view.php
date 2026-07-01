@@ -21,7 +21,7 @@ $items = mysqli_query($conn,
 
 <div class="flex items-center justify-between mb-6">
     <h1 class="text-2xl font-bold text-green-900">📦 Food Items</h1>
-    <a href="add.php" class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
+    <a href="add.php" class="btn btn-primary">
         <i class="fa fa-plus mr-1"></i> Add Food Item
     </a>
 </div>
@@ -33,7 +33,8 @@ $items = mysqli_query($conn,
     <a href="view.php?filter=near_expiry" class="px-4 py-2 rounded-xl text-sm font-medium <?= $filter==='near_expiry'?'bg-yellow-500 text-white':'bg-white text-gray-600 hover:bg-gray-50' ?>">Near Expiry</a>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>Item Name</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Price</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr>
@@ -62,8 +63,8 @@ $items = mysqli_query($conn,
             </td>
             <td><?= $badge ?></td>
             <td class="flex gap-2">
-                <a href="edit.php?id=<?= $row['id'] ?>" class="edit-btn"><i class="fa fa-edit"></i></a>
-                <a href="delete.php?id=<?= $row['id'] ?>" class="delete-btn" onclick="return confirm('Delete this food item?')"><i class="fa fa-trash"></i></a>
+                <a href="edit.php?id=<?= $row['id'] ?>" class="action-btn edit-btn"><i class="fa fa-edit"></i></a>
+                <a href="delete.php?id=<?= $row['id'] ?>" class="action-btn delete-btn" onclick="return confirm('Delete this food item?')"><i class="fa fa-trash"></i></a>
             </td>
         </tr>
         <?php endwhile; ?>
@@ -72,6 +73,7 @@ $items = mysqli_query($conn,
         <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <?php include '../includes/footer.php'; ?>

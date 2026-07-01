@@ -59,6 +59,9 @@ for ($i = 5; $i >= 0; $i--) {
                 <a href="../stock_in/add.php"  class="bg-white text-green-800 hover:bg-green-50 px-5 py-2 rounded-xl font-semibold text-sm transition">+ Stock In</a>
                 <a href="../stock_out/add.php" class="bg-green-800/40 hover:bg-green-800/60 border border-white/20 px-5 py-2 rounded-xl font-semibold text-sm transition">+ Stock Out</a>
                 <a href="../reports/stock_report.php" class="bg-green-800/40 hover:bg-green-800/60 border border-white/20 px-5 py-2 rounded-xl font-semibold text-sm transition">📊 Reports</a>
+                <?php if (($_SESSION['food_role'] ?? '') === 'admin'): ?>
+                <a href="../users/profile.php" class="bg-green-800/40 hover:bg-green-800/60 border border-white/20 px-5 py-2 rounded-xl font-semibold text-sm transition">👤 Edit Profile</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -148,6 +151,7 @@ for ($i = 5; $i >= 0; $i--) {
                 <h3 class="text-lg font-bold text-gray-800">⬇️ Recent Stock In</h3>
                 <a href="../stock_in/view.php" class="text-green-600 hover:underline text-sm">View All</a>
             </div>
+            <div class="table-responsive">
             <table>
                 <thead><tr><th>Item</th><th>Qty</th><th>Supplier</th><th>Date</th></tr></thead>
                 <tbody>
@@ -164,12 +168,14 @@ for ($i = 5; $i >= 0; $i--) {
                 <?php endif; ?>
                 </tbody>
             </table>
+            </div>
         </div>
         <div class="card">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-bold text-gray-800">⬆️ Recent Stock Out</h3>
                 <a href="../stock_out/view.php" class="text-green-600 hover:underline text-sm">View All</a>
             </div>
+            <div class="table-responsive">
             <table>
                 <thead><tr><th>Item</th><th>Qty</th><th>Department</th><th>Date</th></tr></thead>
                 <tbody>
@@ -186,6 +192,7 @@ for ($i = 5; $i >= 0; $i--) {
                 <?php endif; ?>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 

@@ -19,7 +19,8 @@ $suppliers = mysqli_query($conn,
     <button onclick="window.print()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-xl text-sm font-semibold"><i class="fa fa-print mr-1"></i> Print</button>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>Supplier</th><th>Phone</th><th>Email</th><th>Deliveries</th><th>Total Qty</th><th>Total Cost</th><th>Orders</th><th>Status</th></tr>
@@ -50,6 +51,7 @@ $suppliers = mysqli_query($conn,
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 <?php include '../includes/footer.php'; ?>

@@ -24,7 +24,8 @@ $records = mysqli_query($conn,
     </div>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>Food Item</th><th>Qty Received</th><th>Unit</th><th>Supplier</th><th>Date Received</th><th>Cost</th><th>Received By</th><th>Notes</th></tr>
@@ -56,6 +57,7 @@ $records = mysqli_query($conn,
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 <?php include '../includes/footer.php'; ?>

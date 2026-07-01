@@ -39,7 +39,7 @@ if (isset($_POST['save'])) {
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-green-900">⬆️ Stock Out — Issue Food</h1>
-        <a href="view.php" class="view-btn"><i class="fa fa-list mr-1"></i> View Records</a>
+        <a href="view.php" class="action-btn view-btn"><i class="fa fa-list mr-1"></i> View Records</a>
     </div>
     <?php if ($success): ?><div class="bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl mb-4"><?= $success ?></div><?php endif; ?>
     <?php if ($error): ?><div class="bg-red-100 border border-red-300 text-red-800 p-4 rounded-xl mb-4"><?= $error ?></div><?php endif; ?>
@@ -47,7 +47,7 @@ if (isset($_POST['save'])) {
         <form method="POST" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Food Item <span class="text-red-500">*</span></label>
+                    <label class="form-label">Food Item <span class="text-red-500">*</span></label>
                     <select name="food_item_id" required>
                         <option value="">-- Select Food Item --</option>
                         <?php while ($item = mysqli_fetch_assoc($food_items)): ?>
@@ -58,20 +58,20 @@ if (isset($_POST['save'])) {
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity Used <span class="text-red-500">*</span></label>
+                    <label class="form-label">Quantity Used <span class="text-red-500">*</span></label>
                     <input type="number" name="quantity" step="0.01" min="0.01" placeholder="0.00" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Department / Kitchen</label>
+                    <label class="form-label">Department / Kitchen</label>
                     <input type="text" name="department" placeholder="e.g. Main Kitchen">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Date Used <span class="text-red-500">*</span></label>
+                    <label class="form-label">Date Used <span class="text-red-500">*</span></label>
                     <input type="date" name="date_used" value="<?= date('Y-m-d') ?>" required>
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Purpose</label>
+                <label class="form-label">Purpose</label>
                 <textarea name="purpose" rows="2" placeholder="e.g. Lunch preparation for 200 students..."></textarea>
             </div>
             <button type="submit" name="save" class="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-semibold">

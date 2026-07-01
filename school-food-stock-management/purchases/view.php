@@ -19,7 +19,8 @@ $records = mysqli_query($conn,
     </a>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>PO Number</th><th>Food Item</th><th>Supplier</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Date</th><th>Invoice</th><th>Status</th><th>Actions</th></tr>
@@ -45,8 +46,8 @@ $records = mysqli_query($conn,
             <td class="text-gray-400 text-xs"><?= htmlspecialchars($row['invoice_no'] ?? '—') ?></td>
             <td><?= $status_badge ?></td>
             <td class="flex gap-2">
-                <a href="invoice.php?id=<?= $row['id'] ?>" target="_blank" class="view-btn"><i class="fa fa-file-invoice"></i></a>
-                <a href="delete.php?id=<?= $row['id'] ?>" class="delete-btn" onclick="return confirm('Delete this purchase order?')"><i class="fa fa-trash"></i></a>
+                <a href="invoice.php?id=<?= $row['id'] ?>" target="_blank" class="action-btn view-btn"><i class="fa fa-file-invoice"></i></a>
+                <a href="delete.php?id=<?= $row['id'] ?>" class="action-btn delete-btn" onclick="return confirm('Delete this purchase order?')"><i class="fa fa-trash"></i></a>
             </td>
         </tr>
         <?php endwhile; ?>
@@ -62,6 +63,7 @@ $records = mysqli_query($conn,
             </tr>
         </tfoot>
     </table>
+    </div>
 </div>
 
 <?php include '../includes/footer.php'; ?>

@@ -12,7 +12,7 @@ $categories = mysqli_query($conn,
 
 <div class="flex items-center justify-between mb-6">
     <h1 class="text-2xl font-bold text-green-900">🏷️ Food Categories</h1>
-    <a href="add.php" class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
+    <a href="add.php" class="btn btn-primary">
         <i class="fa fa-plus mr-1"></i> Add Category
     </a>
 </div>
@@ -31,8 +31,8 @@ $categories = mysqli_query($conn,
             <td><span class="badge-blue"><?= $row['item_count'] ?> items</span></td>
             <td class="text-gray-400"><?= date('d M Y', strtotime($row['created_at'])) ?></td>
             <td class="flex gap-2">
-                <a href="edit.php?id=<?= $row['id'] ?>" class="edit-btn"><i class="fa fa-edit"></i></a>
-                <a href="delete.php?id=<?= $row['id'] ?>" class="delete-btn"
+                <a href="edit.php?id=<?= $row['id'] ?>" class="action-btn edit-btn"><i class="fa fa-edit"></i></a>
+                <a href="delete.php?id=<?= $row['id'] ?>" class="action-btn delete-btn"
                    onclick="return confirm('Delete this category?')"><i class="fa fa-trash"></i></a>
             </td>
         </tr>

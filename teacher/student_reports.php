@@ -479,6 +479,7 @@ body{background:#f1f5f9;}
 <div class="bg-red-50 border border-red-200 rounded-2xl p-6 text-center text-red-700">
   Student not found. Please check the selection.
 </div>
+
 <?php endif; ?>
 
 </div><!-- end max-w -->

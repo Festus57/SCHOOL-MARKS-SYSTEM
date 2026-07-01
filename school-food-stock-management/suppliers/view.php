@@ -8,12 +8,13 @@ $suppliers = mysqli_query($conn, "SELECT * FROM food_suppliers ORDER BY name");
 
 <div class="flex items-center justify-between mb-6">
     <h1 class="text-2xl font-bold text-green-900">🚚 Suppliers</h1>
-    <a href="add.php" class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
+    <a href="add.php" class="btn btn-primary">
         <i class="fa fa-plus mr-1"></i> Add Supplier
     </a>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>Supplier Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Products Supplied</th><th>Status</th><th>Actions</th></tr>
@@ -29,8 +30,8 @@ $suppliers = mysqli_query($conn, "SELECT * FROM food_suppliers ORDER BY name");
             <td class="text-gray-500 max-w-xs truncate"><?= htmlspecialchars($row['products_supplied'] ?? '—') ?></td>
             <td><?= $row['status']==='active' ? '<span class="badge-green">Active</span>' : '<span class="badge-red">Inactive</span>' ?></td>
             <td class="flex gap-2">
-                <a href="edit.php?id=<?= $row['id'] ?>" class="edit-btn"><i class="fa fa-edit"></i></a>
-                <a href="delete.php?id=<?= $row['id'] ?>" class="delete-btn" onclick="return confirm('Delete this supplier?')"><i class="fa fa-trash"></i></a>
+                <a href="edit.php?id=<?= $row['id'] ?>" class="action-btn edit-btn"><i class="fa fa-edit"></i></a>
+                <a href="delete.php?id=<?= $row['id'] ?>" class="action-btn delete-btn" onclick="return confirm('Delete this supplier?')"><i class="fa fa-trash"></i></a>
             </td>
         </tr>
         <?php endwhile; ?>
@@ -39,6 +40,7 @@ $suppliers = mysqli_query($conn, "SELECT * FROM food_suppliers ORDER BY name");
         <?php endif; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <?php include '../includes/footer.php'; ?>

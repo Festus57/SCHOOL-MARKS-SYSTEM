@@ -171,42 +171,22 @@ include 'layout.php';
 
 <style>
 
-.input{
-    width:100%;
-    padding:14px;
-    border-radius:16px;
-    border:1px solid #dbeafe;
-    background:#f8fafc;
-    outline:none;
-    font-size:14px;
-}
-
-.input:focus{
-    border-color:#2563eb;
-    background:white;
-}
-
 </style>
 
-<div class="card">
+<div class="p-4 md:p-8">
 
     <!-- HEADER -->
-
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-
-        <div>
-
-            <h1 class="text-3xl font-bold text-blue-900">
-                Teacher Assignment
-            </h1>
-
-            <p class="text-gray-500 text-sm mt-2">
-                Assign teachers according to class, level and academic year
-            </p>
-
-        </div>
-
+    <div class="bg-gradient-to-r from-blue-900 to-blue-700 rounded-3xl p-6 md:p-8 text-white mb-8 shadow-lg">
+        <h1 class="text-3xl md:text-4xl font-black">
+            Teacher Assignment
+        </h1>
+        <p class="text-blue-100 mt-2">
+            Assign teachers according to class, level and academic year
+        </p>
     </div>
+
+    <!-- MAIN CONTENT CARD -->
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 mb-8">
 
     <!-- SEARCH -->
 
@@ -218,7 +198,7 @@ include 'layout.php';
                    name="search"
                    value="<?= $search ?>"
                    placeholder="Search teacher..."
-                   class="input">
+                   class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition">
 
             <button type="submit"
                     class="bg-blue-800 hover:bg-blue-900 text-white px-6 py-3 rounded-2xl text-sm">
@@ -247,7 +227,7 @@ include 'layout.php';
         <!-- TEACHER -->
 
         <select name="teacher_id"
-                class="input"
+                class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 required>
 
             <option value="">
@@ -271,7 +251,7 @@ include 'layout.php';
         <!-- SUBJECT -->
 
         <select name="subject_id"
-                class="input"
+                class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 required>
 
             <option value="">
@@ -295,7 +275,7 @@ include 'layout.php';
         <!-- CLASS -->
 
         <select name="class_id"
-                class="input"
+                class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 required>
 
             <option value="">
@@ -319,7 +299,7 @@ include 'layout.php';
         <!-- LEVEL -->
 
         <select name="level_id"
-                class="input"
+                class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 required>
 
             <option value="">
@@ -346,7 +326,7 @@ include 'layout.php';
                name="academic_year"
                value="<?= $edit['academic_year'] ?? date('Y') ?>"
                placeholder="Academic Year"
-               class="input"
+               class="w-full border border-gray-300 rounded-2xl p-3 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                required>
 
         <!-- BUTTON -->
@@ -365,19 +345,19 @@ include 'layout.php';
 
         <button type="submit"
                 name="assign"
-                class="bg-blue-800 hover:bg-blue-900 text-white rounded-2xl">
-
+                class="bg-blue-800 hover:bg-blue-900 text-white rounded-2xl py-3 shadow-md transition">
             Assign
-
         </button>
 
         <?php } ?>
 
     </form>
 
-    <!-- TABLE -->
+    </div> <!-- End Main Content Card -->
 
-    <div class="overflow-auto rounded-3xl border border-gray-100">
+    <!-- TABLE -->
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-auto">
 
         <table class="w-full">
 
@@ -492,7 +472,7 @@ include 'layout.php';
             </tbody>
 
         </table>
-
+        </div>
     </div>
 
 </div>

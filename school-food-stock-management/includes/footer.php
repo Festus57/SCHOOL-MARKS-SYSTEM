@@ -1,11 +1,19 @@
-    </div><!-- end page content -->
+  </div><!-- end food-content -->
 
-    <!-- FOOTER -->
-    <div class="bg-white border-t px-6 py-4 text-center text-gray-500 text-sm">
-        © <?= date('Y') ?> School Food Stock Management System. All Rights Reserved.
-    </div>
+  <!-- Footer -->
+  <div style="background:white;border-top:1px solid #dcfce7;padding:12px 24px;text-align:center;color:#64748b;font-size:12px;flex-shrink:0">
+    © <?= date('Y') ?> School Food Stock Management System. All Rights Reserved.
+  </div>
 
-</div><!-- end main content wrapper -->
-</div><!-- end flex min-h-screen -->
+</div><!-- end food-main -->
+</div><!-- end flex wrapper -->
+
+<style>
+/* Show date on wider screens */
+@media(min-width:640px){ #food-date{ display:block !important; } }
+/* Ensure mob-menu shows on small screens */
+@media(max-width:768px){ .mob-menu{ display:block !important; } }
+</style>
+
 </body>
 </html>

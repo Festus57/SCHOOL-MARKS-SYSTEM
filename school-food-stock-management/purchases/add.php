@@ -46,7 +46,7 @@ if (isset($_POST['save'])) {
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-green-900">🛒 New Purchase Order</h1>
-        <a href="view.php" class="view-btn"><i class="fa fa-list mr-1"></i> View All</a>
+        <a href="view.php" class="action-btn view-btn"><i class="fa fa-list mr-1"></i> View All</a>
     </div>
 
     <?php if ($success): ?><div class="bg-green-100 border border-green-300 text-green-800 p-4 rounded-xl mb-4"><?= $success ?></div><?php endif; ?>
@@ -56,7 +56,7 @@ if (isset($_POST['save'])) {
         <form method="POST" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
+                    <label class="form-label">Supplier</label>
                     <select name="supplier_id">
                         <option value="">-- Select Supplier --</option>
                         <?php while ($sup = mysqli_fetch_assoc($suppliers)): ?>
@@ -65,7 +65,7 @@ if (isset($_POST['save'])) {
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Food Item</label>
+                    <label class="form-label">Food Item</label>
                     <select name="food_item_id">
                         <option value="">-- Select Food Item --</option>
                         <?php while ($item = mysqli_fetch_assoc($food_items)): ?>
@@ -74,28 +74,28 @@ if (isset($_POST['save'])) {
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Quantity <span class="text-red-500">*</span></label>
+                    <label class="form-label">Quantity <span class="text-red-500">*</span></label>
                     <input type="number" name="quantity" id="qty" step="0.01" min="0.01" placeholder="0.00" oninput="calcTotal()" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Unit Price <span class="text-red-500">*</span></label>
+                    <label class="form-label">Unit Price <span class="text-red-500">*</span></label>
                     <input type="number" name="unit_price" id="uprice" step="0.01" min="0" placeholder="0.00" oninput="calcTotal()" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Total Price</label>
+                    <label class="form-label">Total Price</label>
                     <input type="text" id="total_display" placeholder="Auto-calculated" readonly
                            style="background:#f0fdf4; font-weight:bold; color:#15803d;">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Purchase Date <span class="text-red-500">*</span></label>
+                    <label class="form-label">Purchase Date <span class="text-red-500">*</span></label>
                     <input type="date" name="purchase_date" value="<?= date('Y-m-d') ?>" required>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Invoice No.</label>
+                    <label class="form-label">Invoice No.</label>
                     <input type="text" name="invoice_no" placeholder="e.g. INV-2024-001">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <label class="form-label">Status</label>
                     <select name="status">
                         <option value="pending">Pending</option>
                         <option value="received">Received</option>
@@ -104,11 +104,11 @@ if (isset($_POST['save'])) {
                 </div>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                <label class="form-label">Notes</label>
                 <textarea name="notes" rows="2" placeholder="Additional notes..."></textarea>
             </div>
             <button type="submit" name="save"
-                class="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-xl font-semibold">
+                class="w-full btn btn-primary w-full py-3">
                 <i class="fa fa-shopping-cart mr-2"></i> Create Purchase Order
             </button>
         </form>

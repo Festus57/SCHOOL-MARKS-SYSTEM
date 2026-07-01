@@ -22,7 +22,8 @@ $items = mysqli_query($conn,
     </button>
 </div>
 
-<div class="card overflow-x-auto">
+<div class="card">
+    <div class="table-responsive">
     <table>
         <thead>
             <tr><th>#</th><th>Food Item</th><th>Category</th><th>Total In</th><th>Total Out</th><th>Current Stock</th><th>Unit</th><th>Expiry Date</th><th>Status</th></tr>
@@ -55,6 +56,7 @@ $items = mysqli_query($conn,
         <?php endwhile; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <style>@media print { aside, nav, button { display:none; } }</style>

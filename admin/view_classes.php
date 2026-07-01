@@ -339,159 +339,62 @@ $total_students = mysqli_num_rows($students);
     </div>
 
     <!-- =====================================
-    STUDENTS GRID
+    STUDENTS LIST
     ===================================== -->
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-
-        <?php if(mysqli_num_rows($students) > 0){ ?>
-
-        <?php while($row = mysqli_fetch_assoc($students)){ ?>
-
-        <div class="student-card">
-
-            <!-- TOP -->
-
-            <div class="flex items-start justify-between mb-5">
-
-                <!-- PROFILE -->
-
-                <div class="flex items-center gap-4">
-
-                    <div class="profile">
-
-                        <?= strtoupper(substr($row['fullname'],0,1)) ?>
-
-                    </div>
-
-                    <div>
-
-                        <h2 class="font-semibold text-[15px] text-gray-800">
-
-                            <?= $row['fullname'] ?>
-
-                        </h2>
-
-                        <p class="text-gray-400 text-xs mt-1">
-
-                            Student Profile
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- GENDER -->
-
-                <div class="badge <?= strtolower($row['gender']) == 'male' ? 'male' : 'female' ?>">
-
-                    <?= $row['gender'] ?>
-
-                </div>
-
-            </div>
-
-            <!-- DETAILS -->
-
-            <div class="space-y-3 mb-5">
-
-                <div class="info-box">
-
-                    <p class="text-gray-400 text-xs mb-1">
-                        Class
-                    </p>
-
-                    <h3 class="font-semibold text-gray-700">
-
-                        <?= $row['class_name'] ?>
-
-                    </h3>
-
-                </div>
-
-                <div class="info-box">
-
-                    <p class="text-gray-400 text-xs mb-1">
-                        Level
-                    </p>
-
-                    <h3 class="font-semibold text-gray-700">
-
-                        <?= $row['level_name'] ?>
-
-                    </h3>
-
-                </div>
-
-                <div class="info-box">
-
-                    <p class="text-gray-400 text-xs mb-1">
-                        Academic Year
-                    </p>
-
-                    <h3 class="font-semibold text-gray-700">
-
-                        <?= $row['academic_year'] ?>
-
-                    </h3>
-
-                </div>
-
-            </div>
-
-            <!-- ACTIONS -->
-
-            <div class="grid grid-cols-2 gap-3">
-
-                <a href="student_profile.php?id=<?= $row['student_id'] ?>"
-                   class="action-btn view-btn">
-
-                    View
-
-                </a>
-
-                <a href="students.php?edit_id=<?= $row['student_id'] ?>"
-                   class="action-btn edit-btn">
-
-                    Edit
-
-                </a>
-
-            </div>
-
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden mt-6">
+        <div class="overflow-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-[#f4f3fb] text-[#1a0563] text-sm">
+                        <th class="p-4 font-semibold">Student Name</th>
+                        <th class="p-4 font-semibold">Gender</th>
+                        <th class="p-4 font-semibold">Class</th>
+                        <th class="p-4 font-semibold">Level</th>
+                        <th class="p-4 font-semibold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if(mysqli_num_rows($students) > 0){ ?>
+                        <?php while($row = mysqli_fetch_assoc($students)){ ?>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="p-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center font-bold text-[#1a0563]">
+                                        <?= strtoupper(substr($row['fullname'],0,1)) ?>
+                                    </div>
+                                    <span class="font-semibold text-gray-800"><?= $row['fullname'] ?></span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold <?= strtolower($row['gender']) == 'male' ? 'bg-blue-100 text-blue-700' : 'bg-pink-100 text-pink-700' ?>">
+                                    <?= $row['gender'] ?>
+                                </span>
+                            </td>
+                            <td class="p-4 text-gray-600 font-medium"><?= $row['class_name'] ?></td>
+                            <td class="p-4 text-gray-600 font-medium"><?= $row['level_name'] ?></td>
+                            <td class="p-4 text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="view_info.php?id=<?= $row['student_id'] ?>" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-xl text-xs font-semibold transition">View</a>
+                                    <a href="students.php?edit_id=<?= $row['student_id'] ?>" class="bg-orange-100 hover:bg-orange-200 text-orange-700 px-4 py-2 rounded-xl text-xs font-semibold transition">Edit</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php } ?>
+                    <?php } else { ?>
+                        <tr>
+                            <td colspan="5" class="text-center p-10">
+                                <div class="empty-box bg-white border-0">
+                                    <div class="text-6xl mb-4">👨‍🎓</div>
+                                    <h2 class="text-xl font-semibold text-gray-700">No Students Found</h2>
+                                    <p class="text-gray-500 mt-2">No students available in this class for <?= $year ?></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
         </div>
-
-        <?php } ?>
-
-        <?php } else { ?>
-
-        <!-- EMPTY -->
-
-        <div class="col-span-full">
-
-            <div class="empty-box">
-
-                <div class="text-6xl mb-4">
-                    👨‍🎓
-                </div>
-
-                <h2 class="text-xl font-semibold text-gray-700">
-                    No Students Found
-                </h2>
-
-                <p class="text-gray-500 mt-2">
-
-                    No students available in this class for
-                    <?= $year ?>
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <?php } ?>
 
     </div>
 

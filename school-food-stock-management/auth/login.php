@@ -43,39 +43,58 @@ if (isset($_POST['login'])) {
 <title>Login – Food Stock System</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
 <style>
-* { font-family: 'Outfit', sans-serif; }
-body { background: linear-gradient(135deg, #14532d, #16a34a, #4ade80); }
-.glass { background: rgba(255,255,255,0.15); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.25); }
-.inp { width:100%; padding:13px 16px; border-radius:14px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:white; outline:none; transition:0.3s; font-size:14px; }
-.inp::placeholder { color:#d1fae5; }
-.inp:focus { background:rgba(255,255,255,0.25); border-color:white; }
+body {
+    background: linear-gradient(135deg, var(--sidebar-bg), #16a34a);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.login-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.login-inp {
+    width: 100%; padding: 14px 18px; border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white; outline: none; transition: all 0.3s ease; font-size: 14px;
+}
+.login-inp::placeholder { color: rgba(255, 255, 255, 0.6); }
+.login-inp:focus { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 0 0 4px rgba(255,255,255,0.1); }
 </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
-<div class="glass w-full max-w-md rounded-3xl shadow-2xl p-8">
+<div class="login-glass w-full max-w-md rounded-3xl p-8 animate-slide-up">
 
     <div class="text-center mb-8">
-        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">🍽️</div>
-        <h1 class="text-3xl font-bold text-white">Food Stock System</h1>
-        <p class="text-green-100 mt-1 text-sm">School Food Stock Management</p>
+        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg border border-white/30">🍽️</div>
+        <h1 class="text-3xl font-bold text-white tracking-tight">Food Stock</h1>
+        <p class="text-green-100 mt-2 text-sm font-medium">School Management System</p>
     </div>
 
     <?php if ($error): ?>
-    <div class="bg-red-500/20 border border-red-300 text-white p-3 rounded-2xl mb-5 text-sm text-center">
+    <div class="bg-red-500/20 border border-red-300/50 text-white p-4 rounded-2xl mb-6 text-sm text-center backdrop-blur-sm">
         <?= htmlspecialchars($error) ?>
     </div>
     <?php endif; ?>
 
     <form method="POST">
         <div class="mb-5">
-            <label class="text-white text-sm block mb-2">Email Address</label>
-            <input type="email" name="email" placeholder="Enter your email" class="inp" required>
+            <label class="text-white/90 text-sm font-medium block mb-2">Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" class="login-inp" required>
         </div>
         <div class="mb-6">
-            <label class="text-white text-sm block mb-2">Password</label>
-            <input type="password" name="password" placeholder="Enter your password" class="inp" required>
+            <label class="text-white/90 text-sm font-medium block mb-2">Password</label>
+            <input type="password" name="password" placeholder="Enter your password" class="login-inp" required>
         </div>
         <button type="submit" name="login"
             class="w-full bg-white text-green-800 hover:bg-green-50 font-semibold py-4 rounded-2xl transition duration-300 shadow-lg text-sm">

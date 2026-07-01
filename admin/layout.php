@@ -10,6 +10,28 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin — School Marks System</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          blue: {
+            50: '#f0eff6',
+            100: '#dad5e9',
+            200: '#b7add3',
+            300: '#9485bd',
+            400: '#715ca7',
+            500: '#4e3491',
+            600: '#3e2a74',
+            700: '#2f2057',
+            800: '#1a0563',
+            900: '#1a0563',
+          }
+        }
+      }
+    }
+  }
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,12 +78,12 @@ table, th, td, tr { border: none; }
     top: 0; left: 0;
     height: 100vh;
     width: 240px;
-    background: #1e3a8a;
+    background: #1a0563;
     overflow-y: auto;
     z-index: 50;
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #sidebar::-webkit-scrollbar { width: 4px; }
 #sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
@@ -77,12 +99,25 @@ table, th, td, tr { border: none; }
     #sidebar { transform: translateX(-100%); }
     #sidebar.open { transform: translateX(0); }
     #main-content { margin-left: 0; }
+    #mobile-overlay.open { display: block; }
+}
+
+#mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 40;
 }
 </style>
 </head>
 <body>
 
 <div class="flex">
+
+<!-- Mobile overlay -->
+<div id="mobile-overlay" onclick="document.getElementById('sidebar').classList.remove('open'); this.classList.remove('open');"></div>
 
 <!-- ── FIXED SIDEBAR ── -->
 <div id="sidebar" class="text-white p-5">
@@ -132,16 +167,19 @@ table, th, td, tr { border: none; }
     </nav>
 
     <!-- User + Logout -->
-    <div class="mt-auto pt-4 border-t border-blue-700">
+    <div class="mt-auto pt-4 border-t border-[rgba(255,255,255,0.1)]">
         <div class="flex items-center gap-3 px-2 mb-3">
-            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center font-bold text-sm">
+            <div class="w-8 h-8 bg-[rgba(255,255,255,0.2)] rounded-full flex items-center justify-center font-bold text-sm">
                 <?= strtoupper(substr($_SESSION['fullname'] ?? 'A', 0, 1)) ?>
             </div>
             <div>
                 <p class="text-sm font-semibold leading-tight"><?= htmlspecialchars($_SESSION['fullname'] ?? '') ?></p>
-                <p class="text-blue-300 text-xs">Administrator</p>
+                <p class="text-[rgba(255,255,255,0.6)] text-xs">Administrator</p>
             </div>
         </div>
+        <a href="profile.php" class="sidebar-link <?= $current_page==='profile.php'?'active':'' ?> hover:bg-[rgba(255,255,255,0.1)]">
+            <i class="fa fa-user-cog w-4"></i> My Profile
+        </a>
         <a href="../logout.php" class="sidebar-link hover:bg-red-600/40">
             <i class="fa fa-sign-out-alt w-4"></i> Logout
         </a>
@@ -154,24 +192,28 @@ table, th, td, tr { border: none; }
 <div id="main-content" class="flex-1">
 
     <!-- Topbar -->
-    <div class="bg-white shadow-sm px-6 py-4 flex items-center justify-between sticky top-0 z-40">
-        <div class="flex items-center gap-3">
+    <div class="bg-[#1a0563] md:bg-[#f4f3fb]/90 md:backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.02)] border-b border-[#1a0563] md:border-[#e2e8f0] px-6 py-4 flex items-center justify-between fixed top-0 right-0 left-0 md:left-[240px] z-30 transition-all">
+        <div class="flex items-center gap-4">
             <!-- Mobile menu toggle -->
-            <button onclick="document.getElementById('sidebar').classList.toggle('open')"
-                    class="md:hidden text-gray-600 p-1">
+            <button onclick="document.getElementById('sidebar').classList.add('open'); document.getElementById('mobile-overlay').classList.add('open');"
+                    class="md:hidden text-white hover:bg-[rgba(255,255,255,0.1)] p-2 rounded-xl transition">
                 <i class="fa fa-bars text-xl"></i>
             </button>
-            <h1 class="text-lg font-bold text-blue-900">
-                <?= htmlspecialchars($_SESSION['fullname'] ?? '') ?> — Admin Panel
+            <h1 class="text-lg font-bold text-white md:text-[#1a0563]">
+                <?= htmlspecialchars($_SESSION['fullname'] ?? '') ?> <span class="hidden md:inline">— Admin Panel</span>
             </h1>
         </div>
-        <div class="flex items-center gap-3">
-            <span class="text-sm text-gray-400 hidden md:block"><?= date('D, d M Y') ?></span>
-            <div class="w-9 h-9 bg-blue-700 text-white rounded-full flex items-center justify-center font-bold text-sm">
-                <?= strtoupper(substr($_SESSION['fullname'] ?? 'A', 0, 1)) ?>
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex flex-col text-right mr-2">
+                <span class="text-sm font-semibold" style="color: #1a0563;"><?= htmlspecialchars($_SESSION['fullname'] ?? '') ?></span>
+                <span class="text-xs text-gray-500"><?= date('D, d M Y') ?></span>
             </div>
+            <a href="profile.php" class="w-10 h-10 bg-white md:bg-[#1a0563] text-[#1a0563] md:text-white rounded-xl flex items-center justify-center font-bold text-sm shadow-md hover:scale-105 transition transform" title="My Profile">
+                <?= strtoupper(substr($_SESSION['fullname'] ?? 'A', 0, 1)) ?>
+            </a>
         </div>
     </div>
 
     <!-- Page content -->
-    <div class="p-6">
+    <div class="p-6 pt-24 md:pt-28">
+
